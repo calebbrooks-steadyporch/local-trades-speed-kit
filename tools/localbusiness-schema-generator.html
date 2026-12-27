@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalBusiness JSON-LD Schema Generator for Home-Service Trades</title>
+<meta name="description" content="Free single-file generator for LocalBusiness structured data (JSON-LD) for plumbers, HVAC contractors, electricians, and other home-service trades.">
+<!-- LocalBusiness Schema Generator by Caleb Brooks (Steadyporch). MIT License. Runs entirely in the browser; nothing is sent anywhere. -->
+<style>
+  :root{--ink:#1b2430;--muted:#4d5866;--brand:#0f4c5c;--line:#dce3e6;--soft:#eef5f6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 40px}
+  h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 6px;color:var(--brand)}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  label{font-weight:700;display:block;margin:10px 0 4px}
+  input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #b9c4ca;border-radius:8px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  pre{background:#0f1a1f;color:#e6f1f4;padding:16px;border-radius:12px;overflow:auto;font-size:.9rem;min-height:320px;white-space:pre-wrap;word-break:break-word}
+  button{font:inherit;font-weight:800;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;margin-top:12px}
+  .hint{font-size:.9rem;color:var(--muted)}
+  footer{margin-top:28px;color:var(--muted);font-size:.92rem}
+  a{color:var(--brand)}
+  @media (max-width:800px){.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LocalBusiness JSON-LD generator for home-service trades</h1>
+  <p class="lead">Fill in the business details, then paste the generated script into the <code>&lt;head&gt;</code> of the homepage. Only include facts that are true and match the Google Business Profile.</p>
+  <div class="cols">
+    <form id="f" autocomplete="off">
+      <label for="type">Business type</label>
+      <select id="type">
+        <option>Plumber</option>
+        <option>HVACBusiness</option>
+        <option>Electrician</option>
+        <option>RoofingContractor</option>
+        <option>GeneralContractor</option>
+        <option>HomeAndConstructionBusiness</option>
+        <option>Locksmith</option>
+        <option>HousePainter</option>
+      </select>
+      <label for="name">Business name</label>
+      <input id="name" placeholder="Example Plumbing LLC">
+      <div class="row">
+        <div><label for="phone">Phone</label><input id="phone" placeholder="(555) 555-0100"></div>
+        <div><label for="url">Website URL</label><input id="url" placeholder="https://example.com/"></div>
+      </div>
+      <label for="street">Street address (leave blank for service-area businesses that hide their address)</label>
+      <input id="street">
+      <div class="row">
+        <div><label for="city">City</label><input id="city"></div>
+        <div><label for="region">State</label><input id="region" placeholder="FL"></div>
+      </div>
+      <div class="row">
+        <div><label for="zip">ZIP</label><input id="zip"></div>
+        <div><label for="country">Country</label><input id="country" value="US"></div>
+      </div>
+      <label for="areas">Service areas (comma separated)</label>
+      <input id="areas" placeholder="Your Town, Town Two">
+      <label for="services">Services (comma separated)</label>
+      <input id="services" placeholder="Drain cleaning, Water heater replacement">
+      <div class="row">
+        <div><label for="opens">Opens (24h)</label><input id="opens" placeholder="08:00"></div>
+        <div><label for="closes">Closes (24h)</label><input id="closes" placeholder="17:00"></div>
+      </div>
+      <label for="days">Open days</label>
+      <select id="days">
+        <option value="Mo,Tu,We,Th,Fr">Monday-Friday</option>
+        <option value="Mo,Tu,We,Th,Fr,Sa">Monday-Saturday</option>
+        <option value="Mo,Tu,We,Th,Fr,Sa,Su">Every day</option>
+        <option value="">Do not include hours</option>
+      </select>
+      <label for="image">Logo or photo URL (optional)</label>
+      <input id="image" placeholder="https://example.com/logo.png">
+    </form>
+    <div>
+      <label for="out">Generated JSON-LD</label>
+      <pre id="out" aria-live="polite"></pre>
+      <button type="button" id="copy">Copy to clipboard</button>
+      <p class="hint" id="status"></p>
+      <p class="hint">Validate the result with Google's Rich Results Test and the Schema.org validator before publishing.</p>
+    </div>
+  </div>
+  <footer>By <a href="https://github.com/calebbrooks-steadyporch">Caleb Brooks</a> · <a href="https://steadyporch.pages.dev/">Steadyporch</a> · <a href="https://steadyporch.pages.dev/wholesale/">Wholesale for agencies</a></footer>
+</div>
+<script>
+(function () {
+  var ids = ["type","name","phone","url","street","city","region","zip","country","areas","services","opens","closes","days","image"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  function list(v) { return v.split(",").map(function (s) { return s.trim(); }).filter(Boolean); }
+  function build() {
+    var data = { "@context": "https://schema.org", "@type": el.type.value };
+    if (el.name.value.trim()) data.name = el.name.value.trim();
+    if (el.phone.value.trim()) data.telephone = el.phone.value.trim();
+    if (el.url.value.trim()) data.url = el.url.value.trim();
+    if (el.image.value.trim()) data.image = el.image.value.trim();
+    var addr = { "@type": "PostalAddress" };
+    if (el.street.value.trim()) addr.streetAddress = el.street.value.trim();
+    if (el.city.value.trim()) addr.addressLocality = el.city.value.trim();
+    if (el.region.value.trim()) addr.addressRegion = el.region.value.trim();
+    if (el.zip.value.trim()) addr.postalCode = el.zip.value.trim();
+    if (el.country.value.trim()) addr.addressCountry = el.country.value.trim();
+    if (Object.keys(addr).length > 1) data.address = addr;
+    var areas = list(el.areas.value);
+    if (areas.length) data.areaServed = areas;
+    var services = list(el.services.value);
+    if (services.length) {
+      data.hasOfferCatalog = {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": services.map(function (s) {
+          return { "@type": "Offer", "itemOffered": { "@type": "Service", "name": s } };
+        })
+      };
+    }
+    var dayMap = { Mo: "Monday", Tu: "Tuesday", We: "Wednesday", Th: "Thursday", Fr: "Friday", Sa: "Saturday", Su: "Sunday" };
+    if (el.days.value && el.opens.value.trim() && el.closes.value.trim()) {
+      data.openingHoursSpecification = [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": el.days.value.split(",").map(function (d) { return dayMap[d]; }),
+        "opens": el.opens.value.trim(),
+        "closes": el.closes.value.trim()
+      }];
+    }
+    var json = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
+    document.getElementById("out").textContent = '<script type="application/ld+json">\n' + json + '\n<\/script>';
+  }
+  ids.forEach(function (id) { el[id].addEventListener("input", build); el[id].addEventListener("change", build); });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("out").textContent;
+    var status = document.getElementById("status");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied."; }, function () { status.textContent = "Copy failed. Select the text and copy it manually."; });
+    } else {
+      status.textContent = "Select the text and copy it manually.";
+    }
+  });
+  build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Business Name | Plumbing &amp; HVAC in Your Town, ST</title>
+<meta name="description" content="Local plumbing and HVAC service in Your Town. Call for repairs, installs, and maintenance. Replace this description with your own.">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="canonical" href="https://example.com/">
+<!--
+  Local Trades Landing Template by Caleb Brooks (Steadyporch)
+  Zero external requests: no web fonts, no frameworks, no trackers. Inline CSS only.
+  Replace every "Your Business Name", phone number, town, and example.com URL before publishing.
+  License: MIT
+-->
+<style>
+  :root{--ink:#1b2430;--muted:#4d5866;--brand:#0f4c5c;--brand-dark:#0a3540;--accent:#f2b705;--soft:#eef5f6;--line:#dce3e6}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+  a{color:var(--brand)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;max-width:1040px;margin:0 auto}
+  .logo{font-weight:800;font-size:1.15rem;color:var(--brand-dark);text-decoration:none;line-height:1.2}
+  .bar .btn{white-space:nowrap;flex-shrink:0}
+  nav a{margin-left:14px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn{display:inline-block;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:10px;padding:12px 18px;font-weight:800;text-decoration:none;line-height:1.2}
+  .btn.alt{background:#fff;color:var(--brand)}
+  .btn.call{background:var(--accent);border-color:var(--accent);color:#1b2430}
+  .hero{background:var(--soft);padding:36px 0 32px}
+  h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.12;margin:0 0 12px}
+  .lead{font-size:1.1rem;color:var(--muted);margin:0 0 20px;max-width:620px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;font-weight:600}
+  .trust li::before{content:"✓ ";color:var(--brand);font-weight:800}
+  section{padding:36px 0}
+  h2{font-size:clamp(1.4rem,3.5vw,2rem);margin:0 0 16px;color:var(--brand-dark)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted)}
+  .band{background:var(--brand-dark);color:#fff}
+  .band h2{color:#fff}
+  .steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none;margin:0}
+  .steps li{counter-increment:s;padding-left:44px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1b2430;font-weight:800;display:flex;align-items:center;justify-content:center}
+  form{display:grid;gap:12px;max-width:560px}
+  label{font-weight:700;display:block;margin-bottom:4px}
+  input,textarea,select{width:100%;font:inherit;padding:12px;border:1px solid #b9c4ca;border-radius:8px}
+  footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--muted);font-size:.95rem}
+  .mobile-call{display:none}
+  @media (max-width:720px){
+    nav{display:none}
+    .mobile-call{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#fff;border-top:1px solid var(--line);z-index:6}
+    .mobile-call .btn{display:block;text-align:center;font-size:1.1rem}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "name": "Your Business Name",
+  "telephone": "+1-555-555-0100",
+  "url": "https://example.com/",
+  "areaServed": ["Your Town"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Your Town",
+    "addressRegion": "ST",
+    "addressCountry": "US"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Your Business Name</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#area">Service area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn call" href="tel:+15555550100">Call (555) 555-0100</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Plumbing &amp; heating help in Your Town</h1>
+      <p class="lead">Local, licensed, and easy to reach. Tell us what is going on and we will give you a clear price before any work starts.</p>
+      <div class="cta">
+        <a class="btn call" href="tel:+15555550100">Call (555) 555-0100</a>
+        <a class="btn alt" href="#contact">Request service</a>
+      </div>
+      <ul class="trust">
+        <li>Upfront pricing</li>
+        <li>Licensed &amp; insured</li>
+        <li>Locally owned</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card"><h3>Drain cleaning</h3><p>Slow or clogged drains cleared with the right equipment for the pipe.</p></div>
+        <div class="card"><h3>Water heaters</h3><p>Repair and replacement for tank and tankless water heaters.</p></div>
+        <div class="card"><h3>Leak repair</h3><p>Find the leak, fix it, and explain what caused it.</p></div>
+        <div class="card"><h3>AC &amp; furnace repair</h3><p>Diagnostics and repair for heating and cooling systems.</p></div>
+        <div class="card"><h3>Maintenance</h3><p>Seasonal tune-ups that catch small problems early.</p></div>
+        <div class="card"><h3>Installations</h3><p>New equipment installed to manufacturer and local code requirements.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Call or send the form.</strong> Tell us what you need and where.</li>
+        <li><strong>Get a clear price.</strong> We explain the options before work begins.</li>
+        <li><strong>We do the job.</strong> Clean work area, and we walk you through what was done.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="area">
+    <div class="wrap">
+      <h2>Service area</h2>
+      <p>We serve Your Town and nearby communities: Town Two, Town Three, and Town Four. Not sure if you are in range? Call and ask.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Request service</h2>
+      <!-- Point the form at your own form handler or email service. Without an action it will not deliver. -->
+      <form action="#" method="post">
+        <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div><label for="need">What do you need?</label><textarea id="need" name="need" rows="4"></textarea></div>
+        <button class="btn" type="submit">Send request</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Your Business Name</strong> · <a href="tel:+15555550100">(555) 555-0100</a> · Your Town, ST</p>
+    <p>Template by <a href="https://steadyporch.pages.dev/">Steadyporch</a>. Replace all placeholder details before publishing.</p>
+  </div>
+</footer>
+
+<div class="mobile-call">
+  <a class="btn call" href="tel:+15555550100">Tap to call (555) 555-0100</a>
+</div>
+</body>
+</html>
